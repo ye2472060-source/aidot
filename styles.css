@@ -1,0 +1,37 @@
+/* terrignis design tokens — earth & fire, editorial reading-first.
+   Type/spacing logic follows editorial guidelines (BBC GEL-style hierarchy);
+   palette and voice are terrignis' own. */
+:root{
+  --paper:#FAF6EF;        /* warm paper */
+  --ink:#221D16;          /* soft charcoal-brown */
+  --muted:#6E6252;
+  --terra:#C1552B;        /* terracotta — fire */
+  --terra-dark:#96401F;
+  --moss:#5B6B4C;         /* earth green */
+  --sand:#EAE0CE;         /* card background */
+  --line:#DDD2BE;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.site-header{border-bottom:1px solid var(--line)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.brand{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.5px}
+.main-nav a{margin-left:22px;color:var(--muted);text-decoration:none;font-size:15px}
+.main-nav a:hover{color:var(--terra)}
+.hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+.kicker{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;color:var(--terra);font-weight:700}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.12;margin:18px 0 20px;max-width:720px}
+.lede{font-size:19px;color:var(--muted);max-width:640px}
+.pillars{padding:56px 0 8px}
+.pillars h2,.latest h2{font-family:var(--serif);font-size:30px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{font-family:var(--serif);margin:0 0 8px;font-size:21px;color:var(--terra-dark)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.latest{padding:48px 0 72px}
+.placeholder{color:var(--muted);max-width:640px}
+.site-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+@media(max-width:640px){.hero h1{font-size:38px}.hero{padding:56px 0 40px}}
