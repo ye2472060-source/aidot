@@ -1,37 +1,75 @@
-/* terrignis design tokens — earth & fire, editorial reading-first.
-   Type/spacing logic follows editorial guidelines (BBC GEL-style hierarchy);
-   palette and voice are terrignis' own. */
+/* terrignis design system — Mercury spec (DESIGN-Mercury.md, Notion《设计规范》).
+   Two worlds: night hero/nav/footer, pale light content. One indigo action color.
+   arcadia/arcadiaDisplay are Mercury's custom fonts; fallback stack used here. */
 :root{
-  --paper:#FAF6EF;        /* warm paper */
-  --ink:#221D16;          /* soft charcoal-brown */
-  --muted:#6E6252;
-  --terra:#C1552B;        /* terracotta — fire */
-  --terra-dark:#96401F;
-  --moss:#5B6B4C;         /* earth green */
-  --sand:#EAE0CE;         /* card background */
-  --line:#DDD2BE;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --primary:#5266eb;
+  --on-primary:#ffffff;
+  --periwinkle:#9cb4e8;
+  --canvas:#fbfcfd;
+  --surface:#ffffff;
+  --surface-tint:#fbfbff;
+  --lavender:#edecfb;
+  --night:#171721;
+  --night-raised:#1e1e2a;
+  --ink:#28253b;
+  --ink-secondary:#554e7b;
+  --on-dark:#ededf3;
+  --fog:#c3c3cc;
+  --slate:#70707d;
+  --font:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-md:12px; --r-xl:32px; --r-pill:40px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.site-header{border-bottom:1px solid var(--line)}
-.header-inner{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
-.brand{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.5px}
-.main-nav a{margin-left:22px;color:var(--muted);text-decoration:none;font-size:15px}
-.main-nav a:hover{color:var(--terra)}
-.hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
-.kicker{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;color:var(--terra);font-weight:700}
-.hero h1{font-family:var(--serif);font-size:52px;line-height:1.12;margin:18px 0 20px;max-width:720px}
-.lede{font-size:19px;color:var(--muted);max-width:640px}
-.pillars{padding:56px 0 8px}
-.pillars h2,.latest h2{font-family:var(--serif);font-size:30px;margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:var(--sand);border:1px solid var(--line);border-radius:10px;padding:22px}
-.card h3{font-family:var(--serif);margin:0 0 8px;font-size:21px;color:var(--terra-dark)}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.latest{padding:48px 0 72px}
-.placeholder{color:var(--muted);max-width:640px}
-.site-footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
-@media(max-width:640px){.hero h1{font-size:38px}.hero{padding:56px 0 40px}}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:16px;font-weight:400;line-height:1.4}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ── nav: night on every page ─────────────────────────── */
+.site-header{background:var(--night);color:var(--on-dark)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;height:72px;padding-top:0;padding-bottom:0}
+.brand{font-size:20px;font-weight:500;color:var(--on-dark);text-decoration:none;letter-spacing:.28px}
+.main-nav{display:flex;align-items:center;gap:4px}
+.main-nav a{color:var(--on-dark);text-decoration:none;font-size:16px;font-weight:420;padding:0 20px;height:40px;display:inline-flex;align-items:center;border-radius:var(--r-pill)}
+.main-nav a:hover{background:rgba(175,178,206,.2)}
+.main-nav a.cta{background:var(--primary);color:var(--on-primary);border-radius:var(--r-xl);margin-left:12px}
+.main-nav a.cta:hover{background:var(--primary);opacity:.92}
+
+/* ── hero: the night world ────────────────────────────── */
+.hero{background:var(--night);color:var(--on-dark);padding:80px 0 128px}
+.kicker{font-size:14px;font-weight:500;letter-spacing:.28px;color:var(--periwinkle);text-transform:uppercase;margin:0}
+.hero h1{font-size:52px;font-weight:480;line-height:1.1;letter-spacing:0;margin:20px 0 24px;max-width:760px}
+.lede{font-size:18px;font-weight:360;line-height:1.35;color:var(--on-dark);opacity:.85;max-width:640px;margin:0}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r-xl);font-size:16px;font-weight:420;text-decoration:none}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{opacity:.92}
+.btn-glass{background:rgba(175,178,206,.2);color:var(--on-dark);border-radius:var(--r-pill)}
+.btn-glass:hover{background:rgba(175,178,206,.3)}
+
+/* ── content: the light world ─────────────────────────── */
+.pillars{padding:80px 0 8px}
+.eyebrow{font-size:14px;font-weight:500;letter-spacing:.28px;color:var(--ink-secondary);text-transform:uppercase;margin:0 0 12px}
+.pillars h2,.latest h2{font-size:28px;font-weight:480;line-height:1.2;letter-spacing:.42px;margin:0 0 32px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--lavender);border-radius:var(--r-md);padding:32px}
+.card h3{margin:0 0 8px;font-size:28px;font-weight:480;line-height:1.2;letter-spacing:.42px;color:var(--ink)}
+.card p{margin:0;color:var(--ink-secondary);font-size:16px}
+.latest{padding:80px 0}
+.latest-card{background:var(--surface);border:1px solid var(--fog);border-radius:var(--r-md);padding:32px;max-width:720px}
+.placeholder{color:var(--ink-secondary);max-width:640px;margin:0}
+.btn-tint{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r-pill);background:rgba(82,102,235,.1);color:var(--ink);font-size:16px;font-weight:420;text-decoration:none;margin-top:20px}
+
+/* ── article / text pages ─────────────────────────────── */
+.page{padding:80px 24px;max-width:760px}
+.page h1{font-size:42px;font-weight:480;line-height:1.15;letter-spacing:.42px;margin:0 0 24px}
+.page p{font-size:18px;font-weight:360;line-height:1.5;margin:0 0 20px;color:var(--ink)}
+
+/* ── footer: night on every page ──────────────────────── */
+.site-footer{background:var(--night);color:var(--on-dark);padding:32px 0;font-size:12px;font-weight:400;letter-spacing:.24px;line-height:1.4}
+.site-footer p{margin:0;opacity:.75}
+
+@media(max-width:640px){
+  .hero{padding:56px 0 80px}
+  .hero h1{font-size:38px}
+  .main-nav a{padding:0 12px}
+  .main-nav a.cta{margin-left:4px}
+}
