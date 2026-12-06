@@ -3,63 +3,1313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>terrignis — The Invisible Chemistry of Feeling Better</title>
+<title>Terrignis — The Invisible Chemistry of Feeling Better</title>
 <meta name="description" content="How ordinary natural forces — sunlight, scent, movement, sleep, food — quietly change the substances inside your body, and with them, how you feel. Evidence-graded science, no hype.">
-<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Colors — Stripe Design System */
+    --primary: #533afd;
+    --primary-deep: #4434d4;
+    --primary-press: #2e2b8c;
+    --primary-soft: #665efd;
+    --primary-subdued: #b9b9f9;
+    --brand-dark-900: #1c1e54;
+    --ink: #0d253d;
+    --ink-secondary: #273951;
+    --ink-mute: #64748d;
+    --ink-mute-2: #61718a;
+    --on-primary: #ffffff;
+    --canvas: #ffffff;
+    --canvas-soft: #f6f9fc;
+    --canvas-cream: #f5e9d4;
+    --hairline: #e3e8ee;
+    --hairline-input: #a8c3de;
+    --ruby: #ea2261;
+    --magenta: #f96bee;
+    --lemon: #9b6829;
+
+    /* Elevation */
+    --shadow-1: 0 1px 3px rgba(0, 55, 112, 0.08);
+    --shadow-2: 0 8px 24px rgba(0, 55, 112, 0.08), 0 2px 6px rgba(0, 55, 112, 0.04);
+
+    /* Radii */
+    --r-xs: 4px;
+    --r-sm: 6px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-xl: 16px;
+    --r-pill: 9999px;
+
+    /* Spacing */
+    --s-xxs: 2px;
+    --s-xs: 4px;
+    --s-sm: 8px;
+    --s-md: 12px;
+    --s-lg: 16px;
+    --s-xl: 24px;
+    --s-xxl: 32px;
+    --s-huge: 64px;
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.4;
+    font-feature-settings: "ss01";
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .tabular {
+    font-feature-settings: "tnum";
+    letter-spacing: -0.42px;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--s-xl);
+  }
+
+  /* ─── Gradient Mesh Backdrop (Upper Third) ─── */
+  .hero-band {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--canvas);
+  }
+
+  .mesh-backdrop {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 600px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 0 94%);
+  }
+
+  .mesh-backdrop svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ─── Navigation (nav-bar-on-mesh) ─── */
+  .site-header {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--s-lg) var(--s-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-lg);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--ruby) 65%, #f5e9d4 100%);
+    flex-shrink: 0;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-xs);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--s-sm) var(--s-md);
+    border-radius: var(--r-xs);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 160ms ease, background-color 160ms ease;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--primary);
+    background-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-sm);
+  }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-pill);
+    background-color: rgba(255, 255, 255, 0.78);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: relative;
+    z-index: 19;
+    margin: 0 var(--s-xl);
+    padding: var(--s-md);
+    background-color: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .mobile-drawer.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-xs);
+  }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: var(--s-sm) var(--s-lg);
+    border-radius: var(--r-pill);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+  }
+
+  .btn-sm {
+    padding: var(--s-sm) var(--s-md);
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-deep);
+  }
+
+  .btn-primary:active {
+    background-color: var(--primary-press);
+  }
+
+  .btn-secondary {
+    background-color: var(--canvas);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--canvas-soft);
+  }
+
+  .btn-on-dark {
+    background-color: var(--brand-dark-900);
+    color: var(--on-primary);
+  }
+
+  .btn-on-dark:hover {
+    background-color: var(--primary-press);
+  }
+
+  .link-on-light {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 400;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .link-on-light:hover {
+    color: var(--ink);
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: var(--r-pill);
+    background-color: var(--primary-subdued);
+    color: var(--primary-deep);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── Views ─── */
+  .view-panel {
+    display: block;
+  }
+
+  .view-panel[hidden] {
+    display: none;
+  }
+
+  /* ─── Hero Section ─── */
+  .hero {
+    position: relative;
+    z-index: 10;
+    padding: var(--s-huge) 0 88px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--s-huge);
+    align-items: center;
+  }
+
+  .hero-kicker {
+    margin: 0 0 var(--s-lg);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-sm);
+  }
+
+  .kicker-text {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-secondary);
+    letter-spacing: -0.2px;
+  }
+
+  .hero h1 {
+    margin: 0 0 var(--s-xl);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.03;
+    letter-spacing: -1.4px;
+    color: var(--ink);
+  }
+
+  .lede {
+    margin: 0 0 var(--s-xxl);
+    max-width: 540px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s-md);
+  }
+
+  /* ─── Composited Dashboard Mockup (Hero Right) ─── */
+  .mockup-stack {
+    position: relative;
+  }
+
+  .card-dashboard-mockup {
+    background-color: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-xl);
+    box-shadow: var(--shadow-2);
+  }
+
+  .mockup-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--s-md);
+    margin-bottom: var(--s-md);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .mockup-title {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    letter-spacing: -0.39px;
+  }
+
+  .mockup-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mockup-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-pill);
+  }
+
+  .mockup-dark-panel {
+    background-color: var(--brand-dark-900);
+    color: var(--on-primary);
+    border-radius: var(--r-md);
+    padding: var(--s-lg);
+    margin-bottom: var(--s-md);
+  }
+
+  .mockup-dark-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+    text-transform: uppercase;
+    color: var(--primary-subdued);
+    margin-bottom: 6px;
+  }
+
+  .mockup-dark-stat {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    font-feature-settings: "tnum";
+  }
+
+  .mockup-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-weight: 300;
+    font-feature-settings: "tnum";
+    letter-spacing: -0.42px;
+  }
+
+  .mockup-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1px;
+    color: var(--ink-mute);
+    padding: var(--s-xs) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .mockup-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+
+  .mockup-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .mockup-table td:last-child,
+  .mockup-table th:last-child {
+    text-align: right;
+  }
+
+  /* ─── Sections ─── */
+  .section-soft {
+    background-color: var(--canvas-soft);
+    padding: 88px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .section-white {
+    background-color: var(--canvas);
+    padding: 88px 0;
+  }
+
+  .section-head {
+    max-width: 640px;
+    margin-bottom: var(--s-huge);
+  }
+
+  .section-head .pill-tag {
+    margin-bottom: var(--s-md);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.96px;
+    color: var(--ink);
+  }
+
+  /* ─── Pillars Grid (card-feature-light) ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-xl);
+  }
+
+  .card {
+    background-color: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-xxl);
+    box-shadow: var(--shadow-1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-xl);
+    cursor: pointer;
+    transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-2);
+    border-color: var(--hairline-input);
+    transform: translateY(-2px);
+  }
+
+  .card-num {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mute);
+    font-feature-settings: "tnum";
+    letter-spacing: -0.39px;
+    margin-bottom: var(--s-sm);
+  }
+
+  .card h3 {
+    margin: 0 0 var(--s-sm);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    color: var(--ink);
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--s-md);
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* ─── Cream Interlude (card-cream-band) ─── */
+  .cream-section {
+    background-color: var(--canvas);
+    padding: var(--s-huge) 0 0;
+  }
+
+  .card-cream-band {
+    background-color: var(--canvas-cream);
+    color: var(--ink);
+    border-radius: var(--r-lg);
+    padding: var(--s-xxl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-xl);
+  }
+
+  .card-cream-band blockquote {
+    margin: 0;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.64px;
+    color: var(--ink);
+  }
+
+  .card-cream-band cite {
+    display: block;
+    margin-top: var(--s-sm);
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-secondary);
+    letter-spacing: -0.2px;
+  }
+
+  /* ─── Latest Articles & Evidence Grading (card-pricing + card-pricing-featured) ─── */
+  .latest-lead {
+    margin: var(--s-md) 0 0;
+    max-width: 620px;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-xl);
+  }
+
+  .card-pricing {
+    background-color: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-xxl);
+    box-shadow: var(--shadow-1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-xl);
+  }
+
+  .card-pricing-featured {
+    background-color: var(--brand-dark-900);
+    color: var(--on-primary);
+    border: 1px solid var(--brand-dark-900);
+    border-radius: var(--r-lg);
+    padding: var(--s-xxl);
+    box-shadow: var(--shadow-2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-xl);
+  }
+
+  .tier-name {
+    margin: 0 0 var(--s-xs);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.22px;
+  }
+
+  .tier-metric {
+    margin: 0 0 var(--s-md);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    font-feature-settings: "tnum";
+  }
+
+  .card-pricing .tier-metric {
+    color: var(--primary);
+  }
+
+  .card-pricing-featured .tier-metric {
+    color: var(--primary-subdued);
+  }
+
+  .tier-desc {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  .card-pricing .tier-desc {
+    color: var(--ink-secondary);
+  }
+
+  .card-pricing-featured .tier-desc {
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  /* ─── About View ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-xl);
+  }
+
+  /* ─── Modal ─── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: rgba(13, 37, 61, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-lg);
+  }
+
+  .modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 520px;
+    background-color: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-xxl);
+    box-shadow: var(--shadow-2);
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-md);
+    margin-bottom: var(--s-md);
+  }
+
+  .modal-card h3 {
+    margin: var(--s-sm) 0 0;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.26px;
+    color: var(--ink);
+  }
+
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-pill);
+    background-color: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .modal-desc {
+    margin: 0 0 var(--s-lg);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .modal-meta {
+    padding: var(--s-md);
+    background-color: var(--canvas-soft);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    margin-bottom: var(--s-xl);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  /* ─── Footer (footer-light) ─── */
+  .site-footer {
+    background-color: var(--canvas);
+    color: var(--ink-mute);
+    border-top: 1px solid var(--hairline);
+    padding: var(--s-huge) var(--s-xl);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-md);
+  }
+
+  .footer-legal {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.39px;
+    font-feature-settings: "tnum";
+    color: var(--ink-mute);
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: var(--s-xl);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mute-2);
+  }
+
+  .footer-links a:hover {
+    color: var(--primary);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 1023px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s-xxl);
+    }
+    .grid,
+    .tier-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .main-nav {
+      display: none;
+    }
+    .nav-toggle {
+      display: inline-flex;
+    }
+    .hero {
+      padding: var(--s-xxl) 0 var(--s-huge);
+    }
+    .section-soft,
+    .section-white {
+      padding: var(--s-huge) 0;
+    }
+    .grid,
+    .tier-grid,
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .btn {
+      min-height: 42px;
+    }
+  }
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html">terrignis</a>
-    <nav class="main-nav">
-      <a href="#pillars">Topics</a>
-      <a href="#latest">Articles</a>
-      <a href="about.html">About</a>
-      <a class="cta" href="#latest">Start reading</a>
-    </nav>
-  </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Earth · Fire · The chemistry of everyday life</p>
-      <h1>Invisible substances decide how you feel.</h1>
-      <p class="lede">Sunlight becomes vitamin D and serotonin. A scent reaches your nervous system in seconds. A walk rewires your dopamine. terrignis explains the hidden chemistry between nature and your state of mind — carefully sourced, honestly graded, never exaggerated.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#pillars">Explore the topics</a>
-        <a class="btn btn-glass" href="about.html">Why terrignis</a>
+<div class="hero-band">
+  <!-- Organic Stripe-inspired Gradient Mesh Backdrop -->
+  <div class="mesh-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="meshBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="65" />
+        </filter>
+        <linearGradient id="meshBase" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5e9d4" />
+          <stop offset="38%" stop-color="#f9c8b6" />
+          <stop offset="68%" stop-color="#b9b9f9" />
+          <stop offset="100%" stop-color="#533afd" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="600" fill="url(#meshBase)" opacity="0.55" />
+      <g filter="url(#meshBlur)">
+        <ellipse cx="220" cy="140" rx="380" ry="220" fill="#f5e9d4" opacity="0.9" />
+        <ellipse cx="620" cy="110" rx="340" ry="210" fill="#ea2261" opacity="0.32" />
+        <ellipse cx="1040" cy="150" rx="420" ry="250" fill="#533afd" opacity="0.48" />
+        <ellipse cx="1280" cy="80" rx="300" ry="200" fill="#f96bee" opacity="0.34" />
+        <ellipse cx="820" cy="330" rx="420" ry="180" fill="#b9b9f9" opacity="0.55" />
+      </g>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-route="home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Terrignis</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#pillars" data-scroll="pillars">Topics</a>
+        <a class="nav-link" href="#latest" data-scroll="latest">Articles</a>
+        <a class="nav-link" href="#about" data-route="about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#latest" data-scroll="latest">Start reading</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="pillars" class="wrap pillars">
-    <p class="eyebrow">Topics</p>
-    <h2>Six doors into the same house</h2>
-    <div class="grid">
-      <article class="card"><h3>Light &amp; Rhythm</h3><p>Sunlight, vitamin D3, serotonin → melatonin, and your body clock.</p></article>
-      <article class="card"><h3>Plants &amp; Scent</h3><p>Essential oils and plant compounds — what the evidence actually says.</p></article>
-      <article class="card"><h3>Movement</h3><p>Dopamine, endorphins, BDNF: what exercise really changes inside you.</p></article>
-      <article class="card"><h3>Food, Both Ways</h3><p>Nutrients that heal, and what junk food quietly does to you.</p></article>
-      <article class="card"><h3>Sleep &amp; Recovery</h3><p>Melatonin, adenosine, and the brain's night-time cleaning system.</p></article>
-      <article class="card"><h3>Water · Heat · Breath</h3><p>Cold, sauna and slow breathing — stress chemistry you can steer.</p></article>
-    </div>
-  </section>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a class="nav-link" href="#pillars" data-scroll="pillars">Topics</a>
+    <a class="nav-link" href="#latest" data-scroll="latest">Articles</a>
+    <a class="nav-link" href="#about" data-route="about">About</a>
+  </div>
 
-  <section id="latest" class="wrap latest">
-    <p class="eyebrow">Reading</p>
-    <h2>Latest articles</h2>
-    <div class="latest-card">
-      <p class="placeholder">First articles are in the research pipeline. Each one will carry sources and an evidence grade: strong, moderate, or preliminary.</p>
-      <a class="btn-tint" href="about.html">How we grade evidence</a>
-    </div>
-  </section>
+  <!-- ─── HOME VIEW HERO ─── -->
+  <div id="home" class="view-panel">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="pill-tag">Evidence-graded</span>
+            <span class="kicker-text">Earth · Fire · The chemistry of everyday life</span>
+          </div>
+          <h1>Invisible substances decide how you feel.</h1>
+          <p class="lede">Sunlight becomes vitamin D and serotonin. A scent reaches your nervous system in seconds. A walk rewires your dopamine. Terrignis explains the hidden chemistry between nature and your state of mind — carefully sourced, honestly graded, never exaggerated.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pillars" data-scroll="pillars">Explore the topics</a>
+            <a class="btn btn-secondary" href="#about" data-route="about">Why Terrignis</a>
+          </div>
+        </div>
+
+        <div class="mockup-stack">
+          <div class="card-dashboard-mockup">
+            <div class="mockup-topbar">
+              <span class="mockup-title">Terrignis · Research Pipeline</span>
+              <div class="mockup-dots" aria-hidden="true">
+                <span style="background:#ea2261;"></span>
+                <span style="background:#f96bee;"></span>
+                <span style="background:#533afd;"></span>
+              </div>
+            </div>
+
+            <div class="mockup-dark-panel">
+              <div class="mockup-dark-label">Active Pillars · 06</div>
+              <div class="mockup-dark-stat">3 Evidence Grades · Primary Sources</div>
+            </div>
+
+            <table class="mockup-table">
+              <thead>
+                <tr>
+                  <th>Pathway</th>
+                  <th>Signal</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Light &amp; Rhythm</td>
+                  <td>Vitamin D3 · Melatonin</td>
+                  <td>Strong</td>
+                </tr>
+                <tr>
+                  <td>Movement</td>
+                  <td>Dopamine · BDNF</td>
+                  <td>Strong</td>
+                </tr>
+                <tr>
+                  <td>Plants &amp; Scent</td>
+                  <td>Volatile terpenes</td>
+                  <td>Moderate</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<main>
+  <!-- ─── HOME VIEW BODY ─── -->
+  <div id="home-body" class="view-panel">
+    <section id="pillars" class="section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill-tag">Topics</span>
+          <h2>Six doors into the same house</h2>
+        </div>
+
+        <div class="grid" id="pillarGrid">
+          <article class="card" tabindex="0" role="button" data-topic="light">
+            <div>
+              <div class="card-num">01 / Circadian</div>
+              <h3>Light &amp; Rhythm</h3>
+              <p>Sunlight, vitamin D3, serotonin → melatonin, and your body clock.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" role="button" data-topic="plants">
+            <div>
+              <div class="card-num">02 / Phytochemistry</div>
+              <h3>Plants &amp; Scent</h3>
+              <p>Essential oils and plant compounds — what the evidence actually says.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" role="button" data-topic="movement">
+            <div>
+              <div class="card-num">03 / Neuroplasticity</div>
+              <h3>Movement</h3>
+              <p>Dopamine, endorphins, BDNF: what exercise really changes inside you.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" role="button" data-topic="food">
+            <div>
+              <div class="card-num">04 / Metabolism</div>
+              <h3>Food, Both Ways</h3>
+              <p>Nutrients that heal, and what junk food quietly does to you.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" role="button" data-topic="sleep">
+            <div>
+              <div class="card-num">05 / Restoration</div>
+              <h3>Sleep &amp; Recovery</h3>
+              <p>Melatonin, adenosine, and the brain's night-time cleaning system.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" role="button" data-topic="breath">
+            <div>
+              <div class="card-num">06 / Autonomic</div>
+              <h3>Water · Heat · Breath</h3>
+              <p>Cold, sauna and slow breathing — stress chemistry you can steer.</p>
+            </div>
+            <div class="card-foot">
+              <span class="link-on-light">Inspect pathway →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cream-section">
+      <div class="wrap">
+        <div class="card-cream-band">
+          <div>
+            <blockquote>“Carefully sourced, honestly graded, never exaggerated.”</blockquote>
+            <cite>Terrignis editorial standard</cite>
+          </div>
+          <a class="btn btn-on-dark" href="#about" data-route="about">How we grade evidence</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="latest" class="section-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="pill-tag">Reading</span>
+          <h2>Latest articles</h2>
+          <p class="latest-lead">First articles are in the research pipeline. Each one will carry sources and an evidence grade: strong, moderate, or preliminary.</p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="card-pricing-featured">
+            <div>
+              <h3 class="tier-name">Grade 01 · Strong</h3>
+              <div class="tier-metric">Replicated RCTs</div>
+              <p class="tier-desc">Backed by multiple randomized controlled trials or systematic reviews in humans, with a clear biochemical pathway.</p>
+            </div>
+            <a class="btn btn-primary" href="#about" data-route="about">Read grading criteria</a>
+          </div>
+
+          <div class="card-pricing">
+            <div>
+              <h3 class="tier-name">Grade 02 · Moderate</h3>
+              <div class="tier-metric">Consistent Cohorts</div>
+              <p class="tier-desc">Supported by smaller human trials or consistent observational data, with open questions on dose or context.</p>
+            </div>
+            <a class="btn btn-secondary" href="#about" data-route="about">How we grade evidence</a>
+          </div>
+
+          <div class="card-pricing">
+            <div>
+              <h3 class="tier-name">Grade 03 · Preliminary</h3>
+              <div class="tier-metric">Early Mechanism</div>
+              <p class="tier-desc">Plausible biochemistry, animal models, or early pilot findings — worth watching, never overclaimed.</p>
+            </div>
+            <a class="btn btn-secondary" href="#about" data-route="about">How we grade evidence</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ─── ABOUT VIEW ─── -->
+  <div id="about" class="view-panel" hidden>
+    <section class="hero" style="padding-bottom: 48px;">
+      <div class="wrap">
+        <div class="hero-kicker">
+          <span class="pill-tag">About Terrignis</span>
+          <span class="kicker-text">Editorial &amp; Evidence Methodology</span>
+        </div>
+        <h1>Why Terrignis exists</h1>
+        <p class="lede">Ordinary natural inputs — morning light, plant volatiles, movement, nutrition, sleep, temperature, and breath — act as chemical signals. We translate the primary literature without wellness hype.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pillars" data-scroll="pillars">Explore the topics</a>
+          <a class="btn btn-secondary" href="#home" data-route="home">Back to overview</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="card">
+            <div>
+              <div class="card-num">01 / Sourcing</div>
+              <h3>Primary sources first</h3>
+              <p>Every claim traces back to peer-reviewed physiology, endocrinology, or neuroscience papers rather than secondary summaries.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="card-num">02 / Calibration</div>
+              <h3>Transparent uncertainty</h3>
+              <p>Each article separates what is established in humans from what remains preliminary, so you can weigh the evidence yourself.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>terrignis is an educational project. Nothing here is medical advice.</p>
+  <div class="footer-inner">
+    <p class="footer-legal">Terrignis is an educational project. Nothing here is medical advice.</p>
+    <div class="footer-links">
+      <a href="#pillars" data-scroll="pillars">Topics</a>
+      <a href="#latest" data-scroll="latest">Articles</a>
+      <a href="#about" data-route="about">About</a>
+    </div>
   </div>
 </footer>
+
+<!-- Topic Modal -->
+<div class="modal-backdrop" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div>
+        <span class="pill-tag" id="modalEyebrow">Topic</span>
+        <h3 id="modalTitle">Light &amp; Rhythm</h3>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="modalToAbout">How we grade evidence</button>
+      <button type="button" class="btn btn-secondary" id="modalDone">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const viewHome = document.getElementById('home');
+    const viewHomeBody = document.getElementById('home-body');
+    const viewAbout = document.getElementById('about');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const navToggle = document.getElementById('navToggle');
+    const modal = document.getElementById('topicModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalEyebrow = document.getElementById('modalEyebrow');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalMeta = document.getElementById('modalMeta');
+
+    const topics = {
+      light: {
+        eyebrow: '01 · Circadian',
+        title: 'Light & Rhythm',
+        desc: 'Sunlight, vitamin D3, serotonin → melatonin, and your body clock.',
+        meta: 'Upcoming articles will cover morning melanopsin signaling, UVB-driven vitamin D3 synthesis, and evening melatonin onset.'
+      },
+      plants: {
+        eyebrow: '02 · Phytochemistry',
+        title: 'Plants & Scent',
+        desc: 'Essential oils and plant compounds — what the evidence actually says.',
+        meta: 'Upcoming articles will separate direct olfactory-limbic pathways from unproven systemic claims, graded by human trial quality.'
+      },
+      movement: {
+        eyebrow: '03 · Neuroplasticity',
+        title: 'Movement',
+        desc: 'Dopamine, endorphins, BDNF: what exercise really changes inside you.',
+        meta: 'Upcoming articles will examine aerobic vs. resistance protocols for BDNF expression, monoamine tone, and stress resilience.'
+      },
+      food: {
+        eyebrow: '04 · Metabolism',
+        title: 'Food, Both Ways',
+        desc: 'Nutrients that heal, and what junk food quietly does to you.',
+        meta: 'Upcoming articles will trace micronutrient cofactors for neurotransmitter synthesis alongside ultra-processed inflammatory signaling.'
+      },
+      sleep: {
+        eyebrow: '05 · Restoration',
+        title: 'Sleep & Recovery',
+        desc: "Melatonin, adenosine, and the brain's night-time cleaning system.",
+        meta: 'Upcoming articles will cover adenosine buildup, slow-wave glymphatic clearance, and how sleep architecture shapes emotional regulation.'
+      },
+      breath: {
+        eyebrow: '06 · Autonomic',
+        title: 'Water · Heat · Breath',
+        desc: 'Cold, sauna and slow breathing — stress chemistry you can steer.',
+        meta: 'Upcoming articles will look at norepinephrine surges from cold immersion, heat-shock proteins, and vagal tone during slow exhalation.'
+      }
+    };
+
+    function showRoute(route) {
+      if (route === 'about') {
+        viewHome.hidden = true;
+        viewHomeBody.hidden = true;
+        viewAbout.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        viewAbout.hidden = true;
+        viewHome.hidden = false;
+        viewHomeBody.hidden = false;
+      }
+      document.querySelectorAll('.nav-link').forEach(function (link) {
+        link.classList.toggle('is-active', link.getAttribute('data-route') === route);
+      });
+      mobileDrawer.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function scrollToSection(id) {
+      showRoute('home');
+      setTimeout(function () {
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 20);
+    }
+
+    document.addEventListener('click', function (e) {
+      const routeEl = e.target.closest('[data-route]');
+      if (routeEl) {
+        e.preventDefault();
+        showRoute(routeEl.getAttribute('data-route'));
+        return;
+      }
+      const scrollEl = e.target.closest('[data-scroll]');
+      if (scrollEl) {
+        e.preventDefault();
+        scrollToSection(scrollEl.getAttribute('data-scroll'));
+        return;
+      }
+    });
+
+    navToggle.addEventListener('click', function () {
+      const open = mobileDrawer.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    function openTopicModal(key) {
+      const item = topics[key];
+      if (!item) return;
+      modalEyebrow.textContent = item.eyebrow;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalMeta.textContent = item.meta;
+      modal.classList.add('is-open');
+    }
+
+    function closeTopicModal() {
+      modal.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('#pillarGrid .card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        openTopicModal(card.getAttribute('data-topic'));
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openTopicModal(card.getAttribute('data-topic'));
+        }
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeTopicModal);
+    document.getElementById('modalDone').addEventListener('click', closeTopicModal);
+    document.getElementById('modalToAbout').addEventListener('click', function () {
+      closeTopicModal();
+      showRoute('about');
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeTopicModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeTopicModal();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
