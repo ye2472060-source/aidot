@@ -1,75 +1,63 @@
-/* terrignis design system — Mercury spec (DESIGN-Mercury.md, Notion《设计规范》).
-   Two worlds: night hero/nav/footer, pale light content. One indigo action color.
-   arcadia/arcadiaDisplay are Mercury's custom fonts; fallback stack used here. */
+/* Terrignis design system — Stripe spec (DESIGN-stripe.md, Notion《设计规范》).
+   Shared by about/article pages. Homepage (index.html) carries the same tokens inline.
+   Brand name is always "Terrignis" (capital T). */
 :root{
-  --primary:#5266eb;
+  --primary:#533afd;
+  --primary-deep:#4434d4;
+  --primary-press:#2e2b8c;
+  --primary-soft:#665efd;
+  --primary-subdued:#b9b9f9;
+  --brand-dark-900:#1c1e54;
+  --ink:#0d253d;
+  --ink-secondary:#273951;
+  --ink-mute:#64748d;
+  --ink-mute-2:#61718a;
   --on-primary:#ffffff;
-  --periwinkle:#9cb4e8;
-  --canvas:#fbfcfd;
-  --surface:#ffffff;
-  --surface-tint:#fbfbff;
-  --lavender:#edecfb;
-  --night:#171721;
-  --night-raised:#1e1e2a;
-  --ink:#28253b;
-  --ink-secondary:#554e7b;
-  --on-dark:#ededf3;
-  --fog:#c3c3cc;
-  --slate:#70707d;
+  --canvas:#ffffff;
+  --canvas-soft:#f6f9fc;
+  --canvas-cream:#f5e9d4;
+  --hairline:#e3e8ee;
+  --hairline-input:#a8c3de;
+  --ruby:#ea2261;
+  --magenta:#f96bee;
+  --shadow-1:0 1px 3px rgba(0,55,112,.08);
+  --shadow-2:0 8px 24px rgba(0,55,112,.08),0 2px 6px rgba(0,55,112,.04);
+  --r-xs:4px; --r-sm:6px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-pill:9999px;
   --font:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --r-md:12px; --r-xl:32px; --r-pill:40px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:16px;font-weight:400;line-height:1.4}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:16px;font-weight:300;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--primary)}
 
-/* ── nav: night on every page ─────────────────────────── */
-.site-header{background:var(--night);color:var(--on-dark)}
-.header-inner{display:flex;justify-content:space-between;align-items:center;height:72px;padding-top:0;padding-bottom:0}
-.brand{font-size:20px;font-weight:500;color:var(--on-dark);text-decoration:none;letter-spacing:.28px}
+/* ── nav: light, hairline under ───────────────────────── */
+.site-header{background:var(--canvas);border-bottom:1px solid var(--hairline)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-size:20px;font-weight:400;color:var(--ink);text-decoration:none;letter-spacing:-.2px}
 .main-nav{display:flex;align-items:center;gap:4px}
-.main-nav a{color:var(--on-dark);text-decoration:none;font-size:16px;font-weight:420;padding:0 20px;height:40px;display:inline-flex;align-items:center;border-radius:var(--r-pill)}
-.main-nav a:hover{background:rgba(175,178,206,.2)}
-.main-nav a.cta{background:var(--primary);color:var(--on-primary);border-radius:var(--r-xl);margin-left:12px}
-.main-nav a.cta:hover{background:var(--primary);opacity:.92}
+.main-nav a{color:var(--ink-secondary);text-decoration:none;font-size:15px;padding:0 16px;height:36px;display:inline-flex;align-items:center;border-radius:var(--r-pill)}
+.main-nav a:hover{background:var(--canvas-soft);color:var(--ink)}
+.main-nav a.cta{background:var(--primary);color:var(--on-primary);margin-left:8px}
+.main-nav a.cta:hover{background:var(--primary-deep);color:var(--on-primary)}
 
-/* ── hero: the night world ────────────────────────────── */
-.hero{background:var(--night);color:var(--on-dark);padding:80px 0 128px}
-.kicker{font-size:14px;font-weight:500;letter-spacing:.28px;color:var(--periwinkle);text-transform:uppercase;margin:0}
-.hero h1{font-size:52px;font-weight:480;line-height:1.1;letter-spacing:0;margin:20px 0 24px;max-width:760px}
-.lede{font-size:18px;font-weight:360;line-height:1.35;color:var(--on-dark);opacity:.85;max-width:640px;margin:0}
-.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r-xl);font-size:16px;font-weight:420;text-decoration:none}
-.btn-primary{background:var(--primary);color:var(--on-primary)}
-.btn-primary:hover{opacity:.92}
-.btn-glass{background:rgba(175,178,206,.2);color:var(--on-dark);border-radius:var(--r-pill)}
-.btn-glass:hover{background:rgba(175,178,206,.3)}
+/* ── text pages ───────────────────────────────────────── */
+.eyebrow{font-size:13px;font-weight:400;letter-spacing:.6px;color:var(--ruby);text-transform:uppercase;margin:0 0 12px}
+.page{padding:72px 24px 88px;max-width:760px}
+.page h1{font-size:40px;font-weight:300;line-height:1.15;letter-spacing:-.6px;margin:0 0 24px;color:var(--ink)}
+.page p{font-size:18px;font-weight:300;line-height:1.6;margin:0 0 20px;color:var(--ink-secondary)}
+.page em{color:var(--ink)}
 
-/* ── content: the light world ─────────────────────────── */
-.pillars{padding:80px 0 8px}
-.eyebrow{font-size:14px;font-weight:500;letter-spacing:.28px;color:var(--ink-secondary);text-transform:uppercase;margin:0 0 12px}
-.pillars h2,.latest h2{font-size:28px;font-weight:480;line-height:1.2;letter-spacing:.42px;margin:0 0 32px;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.card{background:var(--lavender);border-radius:var(--r-md);padding:32px}
-.card h3{margin:0 0 8px;font-size:28px;font-weight:480;line-height:1.2;letter-spacing:.42px;color:var(--ink)}
-.card p{margin:0;color:var(--ink-secondary);font-size:16px}
-.latest{padding:80px 0}
-.latest-card{background:var(--surface);border:1px solid var(--fog);border-radius:var(--r-md);padding:32px;max-width:720px}
-.placeholder{color:var(--ink-secondary);max-width:640px;margin:0}
-.btn-tint{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r-pill);background:rgba(82,102,235,.1);color:var(--ink);font-size:16px;font-weight:420;text-decoration:none;margin-top:20px}
+/* ── generic blocks for article pages ─────────────────── */
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:var(--r-pill);background:var(--primary);color:var(--on-primary);font-size:15px;text-decoration:none;box-shadow:var(--shadow-1)}
+.btn:hover{background:var(--primary-deep)}
+.card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow-1)}
 
-/* ── article / text pages ─────────────────────────────── */
-.page{padding:80px 24px;max-width:760px}
-.page h1{font-size:42px;font-weight:480;line-height:1.15;letter-spacing:.42px;margin:0 0 24px}
-.page p{font-size:18px;font-weight:360;line-height:1.5;margin:0 0 20px;color:var(--ink)}
-
-/* ── footer: night on every page ──────────────────────── */
-.site-footer{background:var(--night);color:var(--on-dark);padding:32px 0;font-size:12px;font-weight:400;letter-spacing:.24px;line-height:1.4}
-.site-footer p{margin:0;opacity:.75}
+/* ── footer ───────────────────────────────────────────── */
+.site-footer{background:var(--canvas-soft);border-top:1px solid var(--hairline);padding:28px 0;color:var(--ink-mute);font-size:13px}
+.site-footer p{margin:0}
 
 @media(max-width:640px){
-  .hero{padding:56px 0 80px}
-  .hero h1{font-size:38px}
-  .main-nav a{padding:0 12px}
-  .main-nav a.cta{margin-left:4px}
+  .page{padding:48px 20px 64px}
+  .page h1{font-size:32px}
+  .main-nav a{padding:0 10px}
 }
