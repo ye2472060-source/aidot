@@ -1,2 +1,0 @@
-# aidot
-ai play it
